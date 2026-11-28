@@ -156,5 +156,56 @@ document.getElementById("photoForm")
 <p>La passion des transports français.</p>
 <p>© 2026 IDF Spotting</p>
 </footer>
+ <script>
+const formulaire = document.getElementById("photoForm");
+
+formulaire.addEventListener("submit", async function(e) {
+  e.preventDefault();
+  e.stopImmediatePropagation();
+
+  const message = document.getElementById("formMessage");
+  const bouton = formulaire.querySelector("button");
+  const donnees = new FormData();
+
+  donnees.append("photo",
+    document.getElementById("photo").files[0]);
+
+  for (const champ of [
+    "pseudo", "transport", "ligne",
+    "vehicule", "numero", "lieu",
+    "description"
+  ]) {
+    donnees.append(champ,
+      document.getElementById(champ).value);
+  }
+
+  donnees.append("date_photo",
+    document.getElementById("date").value);
+
+  bouton.disabled = true;
+  message.textContent = "Envoi en cours...";
+
+  try {
+    const reponse = await fetch(
+      "https://erlwgqahgsjunsfwgydd.supabase.co/functions/v1/envoyer-photo",
+      {
+        method: "POST",
+        body: donnees
+      }
+    );
+
+    const resultat = await reponse.json();
+    message.textContent = resultat.message;
+
+    if (reponse.ok) {
+      formulaire.reset();
+    }
+  } catch {
+    message.textContent = "Erreur de connexion. Réessaie.";
+  } finally {
+    bouton.disabled = false;
+  }
+}, true);
+ </script>
 </body>
 </html>
