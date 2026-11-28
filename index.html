@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -27,6 +26,23 @@ h2{font-size:21px}
 .info{background:white;padding:20px;border-radius:12px;margin-top:25px;line-height:1.6}
 footer{background:#101c2c;color:#c5d3e2;text-align:center;padding:25px;margin-top:30px;font-size:13px}
 @media(min-width:650px){.categories{grid-template-columns:repeat(3,1fr)}.hero{padding:65px 40px}.hero h1{font-size:40px}}
+.spot-form{display:grid;gap:12px;margin-top:20px}
+.spot-form input,.spot-form select,.spot-form textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #aaa;font:inherit;min-width:0}
+.spot-form button{background:#16a34a;color:white;padding:14px;border:none;border-radius:8px;font:inherit;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2678b8;outline-offset:3px}
+.gallery-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+.gallery-controls select,.gallery-controls button,#galleryMore{font:inherit;padding:9px 12px;border:1px solid #ccd5de;border-radius:8px;background:#fff;color:#172337}
+.gallery-controls button,#galleryMore{cursor:pointer}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.gallery-card{overflow:hidden;border:1px solid #dfe5eb;border-radius:12px;background:#f8fafc;min-width:0}
+.gallery-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#142c48;color:white}
+.gallery-card .gallery-details{padding:12px;overflow-wrap:anywhere}
+.gallery-card h3{margin:0 0 6px;font-size:17px}
+.gallery-card p{margin:4px 0;font-size:14px}
+.gallery-meta{color:#53677a}
+#galleryMore{margin-top:16px}
+#galleryStatus,#formMessage{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -34,7 +50,7 @@ footer{background:#101c2c;color:#c5d3e2;text-align:center;padding:25px;margin-to
 <div class="logo">🚆 IDF SPOTTING</div>
 <p>LA PASSION DES TRANSPORTS FRANÇAIS</p>
 </header>
-<nav>
+<nav aria-label="Navigation principale">
 <a href="#">Accueil</a>
 <a href="#transports">Transports</a>
 <a href="#galerie">Galerie</a>
@@ -59,96 +75,44 @@ footer{background:#101c2c;color:#c5d3e2;text-align:center;padding:25px;margin-to
 </section>
 <section class="info" id="galerie">
 <h2>📸 Galerie photographique</h2>
-<p>Retrouve prochainement les photographies des spotteurs et leurs véhicules préférés.</p>
-<p>Chaque contribution sera vérifiée avant sa publication.</p>
+<p>Découvre les photographies des spotteurs, vérifiées avant publication.</p>
+<div class="gallery-controls">
+<label for="galleryFilter">Transport</label>
+<select id="galleryFilter"><option value="">Tous les transports</option><option>Bus</option><option>RER</option><option>Métro</option><option>Tramway</option><option>Train</option><option>Car</option></select>
+<button type="button" id="galleryRefresh">Actualiser</button>
+</div>
+<p id="galleryStatus" role="status">Chargement des photographies…</p>
+<div id="galleryGrid" class="gallery-grid"></div>
+<button type="button" id="galleryMore" hidden>Voir plus de photos</button>
+<noscript>Active JavaScript pour consulter la galerie et envoyer une photographie.</noscript>
 </section>
 <section class="info" id="contribuer">
 <h2>🤝 Participer à IDF Spotting</h2>
-<p>Tu es passionné de transports ? Tu pourras bientôt proposer tes propres photographies et enrichir notre base de données.</p>
-<p><strong>Les publications seront soumises à validation.</strong></p>
- <style>
-.spot-form {
-  display: grid;
-  gap: 12px;
-  margin-top: 20px;
-}
-.spot-form input,
-.spot-form select,
-.spot-form textarea {
-  width: 100%;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #aaa;
-  box-sizing: border-box;
-}
-.spot-form button {
-  background: #16a34a;
-  color: white;
-  padding: 14px;
-  border: none;
-  border-radius: 8px;
-}
-</style>
-
+<p>Tu es passionné de transports ? Tu peux proposer tes propres photographies et enrichir notre base de données.</p>
+<p><strong>Les publications sont soumises à validation.</strong> Le pseudo et les informations renseignées seront visibles dans la galerie si la photo est acceptée. Envoie uniquement des photos que tu as le droit de publier.</p>
 <form class="spot-form" id="photoForm">
-  <h3>📸 Envoyer une photo</h3>
-
-  <label for="photo">Photo *</label>
-  <input type="file" id="photo"
-         accept="image/*" required>
-
-  <label for="pseudo">Ton pseudo *</label>
-  <input type="text" id="pseudo" required>
-
-  <label for="transport">Transport *</label>
-  <select id="transport" required>
-    <option value="">Choisir</option>
-    <option>Bus</option>
-    <option>RER</option>
-    <option>Métro</option>
-    <option>Tramway</option>
-    <option>Train</option>
-    <option>Car</option>
-  </select>
-
-  <label for="ligne">Ligne *</label>
-  <input type="text" id="ligne"
-         placeholder="Ex : 89, RER A" required>
-
-  <label for="vehicule">Véhicule</label>
-  <input type="text" id="vehicule"
-         placeholder="Ex : Heuliez GX337">
-
-  <label for="numero">Numéro du véhicule</label>
-  <input type="text" id="numero"
-         placeholder="Ex : 1424">
-
-  <label for="lieu">Lieu *</label>
-  <input type="text" id="lieu" required>
-
-  <label for="date">Date *</label>
-  <input type="date" id="date" required>
-
-  <label for="description">Description</label>
-  <textarea id="description" rows="3"></textarea>
-
-  <button type="submit">
-    Envoyer la photographie
-  </button>
-
-  <p id="formMessage" role="status"></p>
+<h3>📸 Envoyer une photo</h3>
+<label for="photo">Photo * (JPEG, PNG ou WebP, 5 Mo maximum)</label>
+<input type="file" id="photo" accept="image/jpeg,image/png,image/webp" required>
+<label for="pseudo">Ton pseudo *</label>
+<input type="text" id="pseudo" maxlength="1000" required>
+<label for="transport">Transport *</label>
+<select id="transport" required><option value="">Choisir</option><option>Bus</option><option>RER</option><option>Métro</option><option>Tramway</option><option>Train</option><option>Car</option></select>
+<label for="ligne">Ligne *</label>
+<input type="text" id="ligne" maxlength="1000" placeholder="Ex : 89, RER A" required>
+<label for="vehicule">Véhicule</label>
+<input type="text" id="vehicule" maxlength="1000" placeholder="Ex : Heuliez GX337">
+<label for="numero">Numéro du véhicule</label>
+<input type="text" id="numero" maxlength="1000" placeholder="Ex : 1424">
+<label for="lieu">Lieu *</label>
+<input type="text" id="lieu" maxlength="1000" required>
+<label for="date">Date *</label>
+<input type="date" id="date" required>
+<label for="description">Description</label>
+<textarea id="description" rows="3" maxlength="1000"></textarea>
+<button type="submit">Envoyer la photographie</button>
+<p id="formMessage" role="status"></p>
 </form>
-
-<script>
-document.getElementById("photoForm")
-.addEventListener("submit", function(e) {
-  e.preventDefault();
-  document.getElementById("formMessage")
-    .textContent =
-    "Formulaire prêt ! L'envoi sera " +
-    "activé à la prochaine étape.";
-});
-</script> 
 </section>
 </main>
 <footer>
@@ -156,56 +120,108 @@ document.getElementById("photoForm")
 <p>La passion des transports français.</p>
 <p>© 2026 IDF Spotting</p>
 </footer>
- <script>
-const formulaire = document.getElementById("photoForm");
-
-formulaire.addEventListener("submit", async function(e) {
-  e.preventDefault();
-  e.stopImmediatePropagation();
-
-  const message = document.getElementById("formMessage");
-  const bouton = formulaire.querySelector("button");
-  const donnees = new FormData();
-
-  donnees.append("photo",
-    document.getElementById("photo").files[0]);
-
-  for (const champ of [
-    "pseudo", "transport", "ligne",
-    "vehicule", "numero", "lieu",
-    "description"
-  ]) {
-    donnees.append(champ,
-      document.getElementById(champ).value);
-  }
-
-  donnees.append("date_photo",
-    document.getElementById("date").value);
-
-  bouton.disabled = true;
-  message.textContent = "Envoi en cours...";
-
-  try {
-    const reponse = await fetch(
-      "https://erlwgqahgsjunsfwgydd.supabase.co/functions/v1/envoyer-photo",
-      {
-        method: "POST",
-        body: donnees
-      }
-    );
-
-    const resultat = await reponse.json();
-    message.textContent = resultat.message;
-
-    if (reponse.ok) {
-      formulaire.reset();
+<script>
+(() => {
+  'use strict';
+  const base = 'https://erlwgqahgsjunsfwgydd.supabase.co/functions/v1/';
+  const form = document.getElementById('photoForm');
+  const message = document.getElementById('formMessage');
+  const button = form.querySelector('button');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (button.disabled) return;
+    const photo = document.getElementById('photo').files[0];
+    if (!photo || !['image/jpeg','image/png','image/webp'].includes(photo.type) || !photo.size || photo.size > 5000000) {
+      message.textContent = 'Choisis une image JPEG, PNG ou WebP de 5 Mo maximum.';
+      return;
     }
-  } catch {
-    message.textContent = "Erreur de connexion. Réessaie.";
-  } finally {
-    bouton.disabled = false;
+    const data = new FormData();
+    data.append('photo', photo);
+    for (const field of ['pseudo','transport','ligne','vehicule','numero','lieu','description']) {
+      data.append(field, document.getElementById(field).value.trim());
+    }
+    data.append('date_photo', document.getElementById('date').value);
+    button.disabled = true;
+    message.textContent = 'Envoi en cours…';
+    try {
+      const response = await fetch(base + 'envoyer-photo', {method:'POST',body:data});
+      const result = await response.json();
+      message.textContent = typeof result.message === 'string' ? result.message : 'Envoi impossible. Réessaie.';
+      if (response.ok) form.reset();
+    } catch { message.textContent = 'Erreur de connexion. Réessaie.'; }
+    finally { button.disabled = false; }
+  });
+
+  const grid = document.getElementById('galleryGrid');
+  const status = document.getElementById('galleryStatus');
+  const filter = document.getElementById('galleryFilter');
+  const more = document.getElementById('galleryMore');
+  const refresh = document.getElementById('galleryRefresh');
+  let photos = [], next = 0, busy = false, loadedAt = 0;
+  function el(tag, value, cls) {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    if (cls) node.className = cls;
+    return node;
   }
-}, true);
- </script>
+  function render() {
+    grid.replaceChildren();
+    let shown = 0;
+    for (const p of photos) {
+      if (filter.value && p.transport !== filter.value) continue;
+      let url;
+      try { url = new URL(p.url); } catch { continue; }
+      if (url.protocol !== 'https:' || url.hostname !== 'erlwgqahgsjunsfwgydd.supabase.co') continue;
+      const card = document.createElement('article');
+      card.className = 'gallery-card';
+      const img = document.createElement('img');
+      img.src = url.href;
+      img.alt = [p.transport, p.vehicule, p.numero].filter(Boolean).join(' ');
+      img.loading = 'lazy';
+      img.referrerPolicy = 'no-referrer';
+      img.addEventListener('error', () => { img.alt = 'Image indisponible : actualise la galerie.'; });
+      const link = document.createElement('a');
+      link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', 'Agrandir : ' + img.alt);
+      link.append(img); card.append(link);
+      const details = document.createElement('div');
+      details.className = 'gallery-details';
+      details.append(el('h3', [p.vehicule || p.transport, p.numero].filter(Boolean).join(' — ')));
+      details.append(el('p', [p.transport, p.ligne ? 'Ligne ' + p.ligne : '', p.lieu].filter(Boolean).join(' · ')));
+      const date = typeof p.date_photo === 'string' ? p.date_photo.split('-').reverse().join('/') : '';
+      details.append(el('p', [date, p.pseudo ? 'Photo : ' + p.pseudo : ''].filter(Boolean).join(' · '), 'gallery-meta'));
+      if (p.description) details.append(el('p', p.description));
+      card.append(details); grid.append(card); shown++;
+    }
+    status.textContent = shown ? shown + ' photographie(s) affichée(s).' : 'Aucune photographie dans cette sélection pour le moment.';
+    if (next !== null) status.textContent += ' D’autres photos peuvent être chargées.';
+    more.hidden = next === null;
+  }
+  async function load(reset = false) {
+    if (busy || (!reset && next === null)) return;
+    busy = true; more.disabled = true; refresh.disabled = true;
+    status.textContent = 'Chargement…';
+    try {
+      const response = await fetch(base + 'galerie-photos?page=' + (reset ? 0 : next), {cache:'no-store'});
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json();
+      if (!Array.isArray(data.photos)) throw new Error('Réponse invalide');
+      const merged = reset ? data.photos : [...photos,...data.photos];
+      photos = [...new Map(merged.map(p => [p.id,p])).values()];
+      next = Number.isInteger(data.next) ? data.next : null;
+      if (reset) loadedAt = Date.now();
+      render();
+    } catch { status.textContent = 'Impossible de charger la galerie. Appuie sur Actualiser pour réessayer.'; }
+    finally { busy = false; more.disabled = false; refresh.disabled = false; }
+  }
+  filter.addEventListener('change', render);
+  more.addEventListener('click', () => load());
+  refresh.addEventListener('click', () => load(true));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Date.now() - loadedAt > 8*60*1000) load(true);
+  });
+  load(true);
+})();
+</script>
 </body>
 </html>
