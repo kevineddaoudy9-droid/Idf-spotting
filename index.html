@@ -66,6 +66,89 @@ footer{background:#101c2c;color:#c5d3e2;text-align:center;padding:25px;margin-to
 <h2>🤝 Participer à IDF Spotting</h2>
 <p>Tu es passionné de transports ? Tu pourras bientôt proposer tes propres photographies et enrichir notre base de données.</p>
 <p><strong>Les publications seront soumises à validation.</strong></p>
+ <style>
+.spot-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+.spot-form input,
+.spot-form select,
+.spot-form textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+  box-sizing: border-box;
+}
+.spot-form button {
+  background: #16a34a;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+}
+</style>
+
+<form class="spot-form" id="photoForm">
+  <h3>📸 Envoyer une photo</h3>
+
+  <label for="photo">Photo *</label>
+  <input type="file" id="photo"
+         accept="image/*" required>
+
+  <label for="pseudo">Ton pseudo *</label>
+  <input type="text" id="pseudo" required>
+
+  <label for="transport">Transport *</label>
+  <select id="transport" required>
+    <option value="">Choisir</option>
+    <option>Bus</option>
+    <option>RER</option>
+    <option>Métro</option>
+    <option>Tramway</option>
+    <option>Train</option>
+    <option>Car</option>
+  </select>
+
+  <label for="ligne">Ligne *</label>
+  <input type="text" id="ligne"
+         placeholder="Ex : 89, RER A" required>
+
+  <label for="vehicule">Véhicule</label>
+  <input type="text" id="vehicule"
+         placeholder="Ex : Heuliez GX337">
+
+  <label for="numero">Numéro du véhicule</label>
+  <input type="text" id="numero"
+         placeholder="Ex : 1424">
+
+  <label for="lieu">Lieu *</label>
+  <input type="text" id="lieu" required>
+
+  <label for="date">Date *</label>
+  <input type="date" id="date" required>
+
+  <label for="description">Description</label>
+  <textarea id="description" rows="3"></textarea>
+
+  <button type="submit">
+    Envoyer la photographie
+  </button>
+
+  <p id="formMessage" role="status"></p>
+</form>
+
+<script>
+document.getElementById("photoForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("formMessage")
+    .textContent =
+    "Formulaire prêt ! L'envoi sera " +
+    "activé à la prochaine étape.";
+});
+</script> 
 </section>
 </main>
 <footer>
