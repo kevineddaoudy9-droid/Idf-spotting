@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c2c">
+<title>IDF Spotting - Transports français</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f4f7;color:#172337}
+header{background:#101c2c;color:white;padding:22px 18px}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}
+header p{color:#b7c8dc;font-size:12px}
+nav{display:flex;gap:18px;overflow-x:auto;padding:15px;background:#1b2d43}
+nav a{color:white;text-decoration:none;white-space:nowrap;font-size:14px}
+.hero{background:linear-gradient(135deg,#142c48,#315d82);color:white;padding:38px 22px}
+.hero h1{font-size:29px;margin:0 0 12px}
+.hero p{line-height:1.6;color:#e0eaf4}
+.btn{display:inline-block;background:#20a477;color:white;padding:13px 18px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px}
+main{max-width:1000px;margin:auto;padding:20px}
+h2{font-size:21px}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.category{background:white;border-radius:12px;padding:20px 12px;text-align:center;box-shadow:0 2px 9px #0000000b}
+.category strong{display:block;margin-top:9px}
+.category span{font-size:30px}
+.info{background:white;padding:20px;border-radius:12px;margin-top:25px;line-height:1.6}
+footer{background:#101c2c;color:#c5d3e2;text-align:center;padding:25px;margin-top:30px;font-size:13px}
+@media(min-width:650px){.categories{grid-template-columns:repeat(3,1fr)}.hero{padding:65px 40px}.hero h1{font-size:40px}}
+.spot-form{display:grid;gap:12px;margin-top:20px}
+.spot-form input,.spot-form select,.spot-form textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #aaa;font:inherit;min-width:0}
+.spot-form button{background:#16a34a;color:white;padding:14px;border:none;border-radius:8px;font:inherit;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2678b8;outline-offset:3px}
+.gallery-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+.gallery-controls select,.gallery-controls button,#galleryMore{font:inherit;padding:9px 12px;border:1px solid #ccd5de;border-radius:8px;background:#fff;color:#172337}
+.gallery-controls button,#galleryMore{cursor:pointer}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.gallery-card{overflow:hidden;border:1px solid #dfe5eb;border-radius:12px;background:#f8fafc;min-width:0}
+.gallery-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#142c48;color:white}
+.gallery-card .gallery-details{padding:12px;overflow-wrap:anywhere}
+.gallery-card h3{margin:0 0 6px;font-size:17px}
+.gallery-card p{margin:4px 0;font-size:14px}
+.gallery-meta{color:#53677a}
+#galleryMore{margin-top:16px}
+#galleryStatus,#formMessage{overflow-wrap:anywhere}
+
+.social-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;margin-top:18px}
+.social-link{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;color:#fff;text-decoration:none;line-height:1.35;min-width:0}
+.social-link strong,.social-link small{display:block;overflow-wrap:anywhere}
+.social-link small{opacity:.9;margin-top:4px}
+.social-link svg{width:30px;height:30px;flex-shrink:0}
+.social-youtube{background:#c90000}
+.social-tiktok{background:#101010;border:1px solid #25f4ee}
+.social-link:hover{filter:brightness(.92)}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🚆 IDF SPOTTING</div>
+<p>LA PASSION DES TRANSPORTS FRANÇAIS</p>
+</header>
+<nav aria-label="Navigation principale">
+<a href="#">Accueil</a>
+<a href="#transports">Transports</a>
+<a href="#galerie">Galerie</a>
+<a href="#contribuer">Contribuer</a>
+<a href="#reseaux">Réseaux sociaux</a>
+</nav>
+<section class="hero">
+<h1>Bienvenue sur IDF Spotting !</h1>
+<p>Découvre les transports français à travers les photographies des passionnés. Trains, RER, métros, tramways, bus et cars : tout le réseau réuni au même endroit.</p>
+<a class="btn" href="#transports">Explorer les transports</a>
+</section>
+<main>
+<section id="transports">
+<h2>Explorer les catégories</h2>
+<div class="categories">
+<div class="category"><span>🚄</span><strong>Trains</strong><small>TGV, TER, Transilien</small></div>
+<div class="category"><span>🚆</span><strong>RER</strong><small>Réseaux RER français</small></div>
+<div class="category"><span>🚇</span><strong>Métros</strong><small>Réseaux de métro</small></div>
+<div class="category"><span>🚊</span><strong>Tramways</strong><small>Réseaux de tramway</small></div>
+<div class="category"><span>🚌</span><strong>Bus</strong><small>Bus urbains et interurbains</small></div>
+<div class="category"><span>🚍</span><strong>Cars</strong><small>Autocars et lignes régionales</small></div>
+</div>
+</section>
+<section class="info" id="galerie">
+<h2>📸 Galerie photographique</h2>
+<p>Découvre les photographies des spotteurs, vérifiées avant publication.</p>
+<div class="gallery-controls">
+<label for="galleryFilter">Transport</label>
+<select id="galleryFilter"><option value="">Tous les transports</option><option>Bus</option><option>RER</option><option>Métro</option><option>Tramway</option><option>Train</option><option>Car</option></select>
+<button type="button" id="galleryRefresh">Actualiser</button>
+</div>
+<p id="galleryStatus" role="status">Chargement des photographies…</p>
+<div id="galleryGrid" class="gallery-grid"></div>
+<button type="button" id="galleryMore" hidden>Voir plus de photos</button>
+<noscript>Active JavaScript pour consulter la galerie et envoyer une photographie.</noscript>
+</section>
+<section class="info" id="contribuer">
+<h2>🤝 Participer à IDF Spotting</h2>
+<p>Tu es passionné de transports ? Tu peux proposer tes propres photographies et enrichir notre base de données.</p>
+<p><strong>Les publications sont soumises à validation.</strong> Le pseudo et les informations renseignées seront visibles dans la galerie si la photo est acceptée. Envoie uniquement des photos que tu as le droit de publier.</p>
+<form class="spot-form" id="photoForm">
+<h3>📸 Envoyer une photo</h3>
+<label for="photo">Photo * (JPEG, PNG ou WebP, 5 Mo maximum)</label>
+<input type="file" id="photo" accept="image/jpeg,image/png,image/webp" required>
+<label for="pseudo">Ton pseudo *</label>
+<input type="text" id="pseudo" maxlength="1000" required>
+<label for="transport">Transport *</label>
+<select id="transport" required><option value="">Choisir</option><option>Bus</option><option>RER</option><option>Métro</option><option>Tramway</option><option>Train</option><option>Car</option></select>
+<label for="ligne">Ligne *</label>
+<input type="text" id="ligne" maxlength="1000" placeholder="Ex : 89, RER A" required>
+<label for="vehicule">Véhicule</label>
+<input type="text" id="vehicule" maxlength="1000" placeholder="Ex : Heuliez GX337">
+<label for="numero">Numéro du véhicule</label>
+<input type="text" id="numero" maxlength="1000" placeholder="Ex : 1424">
+<label for="lieu">Lieu *</label>
+<input type="text" id="lieu" maxlength="1000" required>
+<label for="date">Date *</label>
+<input type="date" id="date" required>
+<label for="description">Description</label>
+<textarea id="description" rows="3" maxlength="1000"></textarea>
+<button type="submit">Envoyer la photographie</button>
+<p id="formMessage" role="status"></p>
+</form>
+</section>
+<section class="info" id="reseaux">
+<h2>Suivez-nous sur les réseaux sociaux</h2>
+<p>Retrouve les vidéos de KevMP89 et la passion des transports sur YouTube et TikTok.</p>
+<div class="social-links">
+<a class="social-link social-youtube" href="https://www.youtube.com/@kevmp89_off" target="_blank" rel="noopener noreferrer" aria-label="Chaîne YouTube KevMP89, nouvel onglet">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="white"/><path d="M10 8l6 4-6 4z" fill="#c90000"/></svg><span><strong>Notre chaîne YouTube</strong><small>@kevmp89_off</small></span></a>
+<a class="social-link social-tiktok" href="https://www.tiktok.com/@kevmp89off" target="_blank" rel="noopener noreferrer" aria-label="Compte TikTok KevMP89, nouvel onglet">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M14 3v12a4.5 4.5 0 1 1-4.5-4.5M14 3q1 5 6 5" stroke="#25f4ee" stroke-width="3" transform="translate(-.6 .6)"/><path d="M14 3v12a4.5 4.5 0 1 1-4.5-4.5M14 3q1 5 6 5" stroke="#fe2c55" stroke-width="3" transform="translate(.6 -.6)"/><path d="M14 3v12a4.5 4.5 0 1 1-4.5-4.5M14 3q1 5 6 5" stroke="white" stroke-width="2.5"/></svg><span><strong>Notre compte TikTok</strong><small>@kevmp89off</small></span></a>
+</div>
+</section>
+</main>
+<footer>
+<strong>IDF SPOTTING</strong>
+<p>La passion des transports français.</p>
+<p>© 2026 IDF Spotting</p>
+</footer>
+<script>
+(() => {
+  'use strict';
+  const base = 'https://erlwgqahgsjunsfwgydd.supabase.co/functions/v1/';
+  const form = document.getElementById('photoForm');
+  const message = document.getElementById('formMessage');
+  const button = form.querySelector('button');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (button.disabled) return;
+    const photo = document.getElementById('photo').files[0];
+    if (!photo || !['image/jpeg','image/png','image/webp'].includes(photo.type) || !photo.size || photo.size > 5000000) {
+      message.textContent = 'Choisis une image JPEG, PNG ou WebP de 5 Mo maximum.';
+      return;
+    }
+    const data = new FormData();
+    data.append('photo', photo);
+    for (const field of ['pseudo','transport','ligne','vehicule','numero','lieu','description']) {
+      data.append(field, document.getElementById(field).value.trim());
+    }
+    data.append('date_photo', document.getElementById('date').value);
+    button.disabled = true;
+    message.textContent = 'Envoi en cours…';
+    try {
+      const response = await fetch(base + 'envoyer-photo', {method:'POST',body:data});
+      const result = await response.json();
+      message.textContent = typeof result.message === 'string' ? result.message : 'Envoi impossible. Réessaie.';
+      if (response.ok) form.reset();
+    } catch { message.textContent = 'Erreur de connexion. Réessaie.'; }
+    finally { button.disabled = false; }
+  });
+
+  const grid = document.getElementById('galleryGrid');
+  const status = document.getElementById('galleryStatus');
+  const filter = document.getElementById('galleryFilter');
+  const more = document.getElementById('galleryMore');
+  const refresh = document.getElementById('galleryRefresh');
+  let photos = [], next = 0, busy = false, loadedAt = 0;
+  function el(tag, value, cls) {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    if (cls) node.className = cls;
+    return node;
+  }
+  function render() {
+    grid.replaceChildren();
+    let shown = 0;
+    for (const p of photos) {
+      if (filter.value && p.transport !== filter.value) continue;
+      let url;
+      try { url = new URL(p.url); } catch { continue; }
+      if (url.protocol !== 'https:' || url.hostname !== 'erlwgqahgsjunsfwgydd.supabase.co') continue;
+      const card = document.createElement('article');
+      card.className = 'gallery-card';
+      const img = document.createElement('img');
+      img.src = url.href;
+      img.alt = [p.transport, p.vehicule, p.numero].filter(Boolean).join(' ');
+      img.loading = 'lazy';
+      img.referrerPolicy = 'no-referrer';
+      img.addEventListener('error', () => { img.alt = 'Image indisponible : actualise la galerie.'; });
+      const link = document.createElement('a');
+      link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', 'Agrandir : ' + img.alt);
+      link.append(img); card.append(link);
+      const details = document.createElement('div');
+      details.className = 'gallery-details';
+      details.append(el('h3', [p.vehicule || p.transport, p.numero].filter(Boolean).join(' — ')));
+      details.append(el('p', [p.transport, p.ligne ? 'Ligne ' + p.ligne : '', p.lieu].filter(Boolean).join(' · ')));
+      const date = typeof p.date_photo === 'string' ? p.date_photo.split('-').reverse().join('/') : '';
+      details.append(el('p', [date, p.pseudo ? 'Photo : ' + p.pseudo : ''].filter(Boolean).join(' · '), 'gallery-meta'));
+      if (p.description) details.append(el('p', p.description));
+      card.append(details); grid.append(card); shown++;
+    }
+    status.textContent = shown ? shown + ' photographie(s) affichée(s).' : 'Aucune photographie dans cette sélection pour le moment.';
+    if (next !== null) status.textContent += ' D’autres photos peuvent être chargées.';
+    more.hidden = next === null;
+  }
+  async function load(reset = false) {
+    if (busy || (!reset && next === null)) return;
+    busy = true; more.disabled = true; refresh.disabled = true;
+    status.textContent = 'Chargement…';
+    try {
+      const response = await fetch(base + 'galerie-photos?page=' + (reset ? 0 : next), {cache:'no-store'});
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json();
+      if (!Array.isArray(data.photos)) throw new Error('Réponse invalide');
+      const merged = reset ? data.photos : [...photos,...data.photos];
+      photos = [...new Map(merged.map(p => [p.id,p])).values()];
+      next = Number.isInteger(data.next) ? data.next : null;
+      if (reset) loadedAt = Date.now();
+      render();
+    } catch { status.textContent = 'Impossible de charger la galerie. Appuie sur Actualiser pour réessayer.'; }
+    finally { busy = false; more.disabled = false; refresh.disabled = false; }
+  }
+  filter.addEventListener('change', render);
+  more.addEventListener('click', () => load());
+  refresh.addEventListener('click', () => load(true));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Date.now() - loadedAt > 8*60*1000) load(true);
+  });
+  load(true);
+})();
+</script>
+</body>
+</html>
